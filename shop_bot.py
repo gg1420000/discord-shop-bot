@@ -3,7 +3,8 @@ from discord.ext import commands
 import json
 import os
 
-TOKEN = "YOUR_DISCORD_BOT_TOKEN"  # replace later with your token
+import os
+TOKEN = os.getenv("TOKEN")  # replace later with your token
 PREFIX = "!"
 DATA_FILE = "data.json"
 
@@ -88,3 +89,4 @@ async def addpoints(ctx, member: discord.Member, amount: int):
     await ctx.send(f"💰 Added {amount} points to {member.mention}.")
 
 bot.run(TOKEN)
+
